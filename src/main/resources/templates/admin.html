@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8f9fa; padding: 40px; margin: 0; }
+        .admin-layout { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 320px 1fr; gap: 30px; }
+        .card { background: #fff; padding: 30px; border-radius: 16px; border: 1px solid #eee; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #999; margin-bottom: 25px; }
+        input, select { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #eee; border-radius: 8px; font-size: 13px; background: #fafafa; box-sizing: border-box; }
+        .btn-black { background: #000; color: #fff; width: 100%; padding: 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th { text-align: left; padding: 15px; color: #aaa; font-size: 10px; text-transform: uppercase; border-bottom: 2px solid #000; }
+        td { padding: 18px 15px; border-bottom: 1px solid #f6f6f6; font-size: 13px; }
+        .status { font-size: 10px; font-weight: 800; padding: 5px 12px; border-radius: 4px; text-transform: uppercase; }
+        .PENDING { background: #f4f4f4; color: #666; }
+        .APPROVED { background: #000; color: #fff; }
+        .REJECTED { background: #f03e3e; color: #fff; }
+        .btn-act { padding: 8px 16px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; transition: 0.2s; border: 1px solid #000; }
+        .approve { background: #000; color: #fff; }
+        .reject { background: #fff; color: #f03e3e; border-color: #f03e3e; margin-left: 5px; }
+    </style>
+</head>
+<body>
+<div class="admin-layout">
+    <div class="card">
+        <h2>New Entry</h2>
+        <form th:action="@{/submit}" method="post">
+            <input type="text" name="applicantName" placeholder="Full Name" required />
+            <input type="email" name="applicantEmail" placeholder="Email Address" required />
+            <select name="license">
+                <option value="Retail Trade">Retail Trade</option>
+                <option value="Food & Beverage">Food & Beverage</option>
+                <option value="Manufacturing">Manufacturing</option>
+                <option value="Tech Services">Tech Services</option>
+            </select>
+            <button type="submit" class="btn-black">Create Request</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>Management Console</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Applicant</th>
+                <th>Email</th>
+                <th>License Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="app : ${allRequests}">
+                <td th:text="${app.applicantName}" style="font-weight: 700;"></td>
+                <td th:text="${app.applicantEmail}" style="color: #777;"></td>
+                <td th:text="${app.licenseType}"></td>
+                <td><span th:class="'status ' + ${app.status}" th:text="${app.status}"></span></td>
+                <td>
+                    <form th:action="@{/decision}" method="post" style="display:inline;">
+                        <input type="hidden" name="id" th:value="${app.id}" />
+                        <button class="btn-act approve" name="status" value="APPROVED" type="submit">Approve</button>
+                        <button class="btn-act reject" name="status" value="REJECTED" type="submit">Reject</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

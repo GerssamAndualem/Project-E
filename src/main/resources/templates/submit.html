@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Trade Portal</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #ffffff; color: #000; margin: 0; padding: 60px 20px; }
+        .container { max-width: 850px; margin: 0 auto; }
+
+        .form-card {
+            background: #fff; padding: 40px; border: 1px solid #000;
+            border-radius: 20px; margin: 0 auto 60px auto; max-width: 400px;
+        }
+
+        input, select {
+            width: 100%; padding: 14px; margin-bottom: 12px; border: 1px solid #eee;
+            border-radius: 10px; box-sizing: border-box; font-size: 14px; background: #fdfdfd;
+        }
+
+        .btn-black {
+            background: #000; color: #fff; width: 100%; padding: 16px;
+            border: none; border-radius: 10px; font-weight: 700;
+            cursor: pointer; text-transform: uppercase; margin-top: 5px;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { text-align: left; padding: 12px; color: #999; font-size: 11px; text-transform: uppercase; border-bottom: 1px solid #000; }
+        td { padding: 18px 12px; border-bottom: 1px solid #f2f2f2; font-size: 14px; }
+
+        /* Dynamic Status Colors */
+        .status-pill { font-size: 10px; font-weight: 800; padding: 5px 12px; border-radius: 4px; text-transform: uppercase; }
+        .PENDING { background: #f4f4f4; color: #666; } /* Grey for Pending */
+        .APPROVED { background: #000; color: #fff; } /* Black/White for Approved */
+        .REJECTED { background: #f03e3e; color: #fff; } /* Red for Rejected */
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="form-card">
+        <form th:action="@{/submit}" method="post">
+            <input type="text" name="applicantName" placeholder="Full Name" required />
+            <input type="email" name="applicantEmail" placeholder="Email Address" required />
+            <select name="license" required>
+                <option value="" disabled selected>Business Type</option>
+                <option value="Retail Trade">Retail Trade</option>
+                <option value="Food & Beverage">Food & Beverage</option>
+                <option value="Manufacturing">Manufacturing</option>
+                <option value="Tech Services">Tech Services</option>
+            </select>
+            <button type="submit" class="btn-black">Submit Application</button>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Applicant</th>
+            <th>Business Type</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="app : ${allRequests}">
+            <td th:text="${app.applicantName}"></td>
+            <td th:text="${app.licenseType}"></td>
+            <td><span th:class="'status-pill ' + ${app.status}" th:text="${app.status}"></span></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
